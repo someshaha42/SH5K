@@ -96,7 +96,8 @@ fun OutlineToolPanel(
     onToggleEffectOpacity: (LayerAccentMode) -> Unit = {},
     onApplyEffect: (LayerAccentMode) -> Unit = {},
     onUpdateDraftAccent: ((LayerAccentStyle) -> LayerAccentStyle) -> Unit = {},
-    onLaunchEyedropper: (EyedropperTarget) -> Unit = {}
+    onLaunchEyedropper: (EyedropperTarget) -> Unit = {},
+    shadowOnlyMode: Boolean = false
 ) {
     if (selectedLayer == null) {
         Box(
@@ -164,54 +165,7 @@ fun OutlineToolPanel(
                     .testTag("outline_mode_card_grid"),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    OutlineEffectModeCard(
-                        mode = LayerAccentMode.OUTLINE,
-                        title = EffectRegistry.emboss.outline.label,
-                        selected = layerAccent.isEffectActive(LayerAccentMode.OUTLINE),
-                        onClick = {
-                            onOpenEffectDetail(LayerAccentMode.OUTLINE) { base, target ->
-                                EffectRegistry.defaultAccentFor(base, target)
-                            }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("outline_mode_card_outline")
-                    )
-                    OutlineEffectModeCard(
-                        mode = LayerAccentMode.BACKGROUND,
-                        title = EffectRegistry.color.background.label,
-                        selected = layerAccent.isEffectActive(LayerAccentMode.BACKGROUND),
-                        onClick = {
-                            onOpenEffectDetail(LayerAccentMode.BACKGROUND) { base, target ->
-                                EffectRegistry.defaultAccentFor(base, target)
-                            }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("outline_mode_card_background")
-                    )
-                }
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp)
-                ) {
-                    OutlineEffectModeCard(
-                        mode = LayerAccentMode.THREE_D,
-                        title = EffectRegistry.emboss.threeD.label,
-                        selected = layerAccent.isEffectActive(LayerAccentMode.THREE_D),
-                        onClick = {
-                            onOpenEffectDetail(LayerAccentMode.THREE_D) { base, target ->
-                                EffectRegistry.defaultAccentFor(base, target)
-                            }
-                        },
-                        modifier = Modifier
-                            .weight(1f)
-                            .testTag("outline_mode_card_three_d")
-                    )
+                if (shadowOnlyMode) {
                     OutlineEffectModeCard(
                         mode = LayerAccentMode.SHADOW,
                         title = EffectRegistry.shadow.shadow.label,
@@ -222,9 +176,72 @@ fun OutlineToolPanel(
                             }
                         },
                         modifier = Modifier
-                            .weight(1f)
+                            .fillMaxWidth()
                             .testTag("outline_mode_card_shadow")
                     )
+                } else {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlineEffectModeCard(
+                            mode = LayerAccentMode.OUTLINE,
+                            title = EffectRegistry.emboss.outline.label,
+                            selected = layerAccent.isEffectActive(LayerAccentMode.OUTLINE),
+                            onClick = {
+                                onOpenEffectDetail(LayerAccentMode.OUTLINE) { base, target ->
+                                    EffectRegistry.defaultAccentFor(base, target)
+                                }
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("outline_mode_card_outline")
+                        )
+                        OutlineEffectModeCard(
+                            mode = LayerAccentMode.BACKGROUND,
+                            title = EffectRegistry.color.background.label,
+                            selected = layerAccent.isEffectActive(LayerAccentMode.BACKGROUND),
+                            onClick = {
+                                onOpenEffectDetail(LayerAccentMode.BACKGROUND) { base, target ->
+                                    EffectRegistry.defaultAccentFor(base, target)
+                                }
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("outline_mode_card_background")
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        OutlineEffectModeCard(
+                            mode = LayerAccentMode.THREE_D,
+                            title = EffectRegistry.emboss.threeD.label,
+                            selected = layerAccent.isEffectActive(LayerAccentMode.THREE_D),
+                            onClick = {
+                                onOpenEffectDetail(LayerAccentMode.THREE_D) { base, target ->
+                                    EffectRegistry.defaultAccentFor(base, target)
+                                }
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("outline_mode_card_three_d")
+                        )
+                        OutlineEffectModeCard(
+                            mode = LayerAccentMode.SHADOW,
+                            title = EffectRegistry.shadow.shadow.label,
+                            selected = layerAccent.isEffectActive(LayerAccentMode.SHADOW),
+                            onClick = {
+                                onOpenEffectDetail(LayerAccentMode.SHADOW) { base, target ->
+                                    EffectRegistry.defaultAccentFor(base, target)
+                                }
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .testTag("outline_mode_card_shadow")
+                        )
+                    }
                 }
             }
         } else {

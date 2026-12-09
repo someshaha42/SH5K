@@ -204,7 +204,10 @@ fun EditorScreen(
     onPickBackgroundImageDirect: () -> Unit = {},
     onOpenFontLibrary: () -> Unit,
     onImportFontsClick: () -> Unit = {},
-    onImportArchiveClick: () -> Unit = {}
+    onImportArchiveClick: () -> Unit = {},
+    enableTextTool: Boolean = true,
+    enableDrawTool: Boolean = false,
+    shadowOnlyOutline: Boolean = false
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -407,18 +410,27 @@ fun EditorScreen(
                 val availWpx = with(density) { availW.toPx() }
                 val availHpx = with(density) { availH.toPx() }
                 val topBarHeightDp = with(density) { topBarHeightPx.toDp() }
-                val isInTextMode = isInlineTextEditing || selectedLayer is TextLayer || isGroupTextMode ||
-                    (document.selectedLayerId == null && (draftText.isNotBlank() || activeToolDrawer == ToolDrawerTab.FONT))
+                val isInTextMode = enableTextTool && (isInlineTextEditing || selectedLayer is TextLayer || isGroupTextMode ||
+                    (document.selectedLayerId == null && (draftText.isNotBlank() || activeToolDrawer == ToolDrawerTab.FONT)))
                 val isPhotoSelected = selectedLayer is ImageLayer || isGroupPhotoMode
                 val visibleBottomToolCount = when {
                     isInTextMode -> listOf("dock_font", "dock_color", "dock_outline", "dock_texture")
-                    isPhotoSelected -> listOf("dock_color", "dock_texture", "dock_outline")
+                    isPhotoSelected -> buildList {
+                        add("dock_color")
+                        add("dock_texture")
+                        add("dock_outline")
+                        if (enableDrawTool) add("dock_draw")
+                    }
                     selectedLayer is GroupLayer -> emptyList()
-                    else -> listOf("dock_text_plus")
+                    else -> buildList {
+                        if (enableTextTool) add("dock_text_plus")
+                        if (enableDrawTool) add("dock_draw")
+                    }
                 }.count { it !in settings.hiddenTabIds }
-                val isDrawModeActive = false
-                val hideBottomDockArea = false
+                val isDrawModeActive = enableDrawTool && activeToolDrawer == ToolDrawerTab.DRAW
+                val hideBottomDockArea = isDrawModeActive
                 val bottomBarReserveDp = when {
+                    isDrawModeActive -> 148.dp
                     visibleBottomToolCount > 0 -> 138.dp
                     else -> 96.dp
                 }
@@ -798,7 +810,8 @@ fun EditorScreen(
                                                         viewModel.updateOutlineDraft(id, transform)
                                                     }
                                                 },
-                                                onLaunchEyedropper = { target -> viewModel.startEyedropper(target) }
+                                                onLaunchEyedropper = { target -> viewModel.startEyedropper(target) },
+                                                shadowOnlyMode = shadowOnlyOutline
                                             )
                                         }
                                         ToolDrawerTab.FONT -> Unit
@@ -972,43 +985,88 @@ fun EditorScreen(
                                         onClick = { viewModel.openToolDrawer(ToolDrawerTab.TEXTURE) }
                                     )
                                 )
-                                isPhotoSelected -> listOf(
-                                    DockToolSpec(
-                                        id = "dock_color",
-                                        icon = Icons.Rounded.Palette,
-                                        label = "Color",
-                                        selected = activeToolDrawer == ToolDrawerTab.COLOR,
-                                        tag = "bottom_tool_color",
-                                        onClick = { viewModel.openToolDrawer(ToolDrawerTab.COLOR) }
-                                    ),
-                                    DockToolSpec(
-                                        id = "dock_texture",
-                                        icon = Icons.Rounded.Texture,
-                                        label = "Texture",
-                                        selected = activeToolDrawer == ToolDrawerTab.TEXTURE,
-                                        tag = "bottom_tool_texture",
-                                        onClick = { viewModel.openToolDrawer(ToolDrawerTab.TEXTURE) }
-                                    ),
-                                    DockToolSpec(
-                                        id = "dock_outline",
-                                        icon = Icons.Rounded.AutoAwesome,
-                                        label = "Outline",
-                                        selected = activeToolDrawer == ToolDrawerTab.OUTLINE,
-                                        tag = "bottom_tool_outline",
-                                        onClick = { viewModel.openToolDrawer(ToolDrawerTab.OUTLINE) }
+                                isPhotoSelected -> buildList {
+                                    add(
+                                        DockToolSpec(
+                                            id = "dock_color",
+                                            icon = Icons.Rounded.Palette,
+                                            label = "Color",
+                                            selected = activeToolDrawer == ToolDrawerTab.COLOR,
+                                            tag = "bottom_tool_color",
+                                            onClick = { viewModel.openToolDrawer(ToolDrawerTab.COLOR) }
+                                        )
                                     )
-                                )
+                                    add(
+                                        DockToolSpec(
+                                            id = "dock_texture",
+                                            icon = Icons.Rounded.Texture,
+                                            label = "Texture",
+                                            selected = activeToolDrawer == ToolDrawerTab.TEXTURE,
+                                            tag = "bottom_tool_texture",
+                                            onClick = { viewModel.openToolDrawer(ToolDrawerTab.TEXTURE) }
+                                        )
+                                    )
+                                    add(
+                                        DockToolSpec(
+                                            id = "dock_outline",
+                                            icon = Icons.Rounded.AutoAwesome,
+                                            label = "Outline",
+                                            selected = activeToolDrawer == ToolDrawerTab.OUTLINE,
+                                            tag = "bottom_tool_outline",
+                                            onClick = {
+                                                val opening = activeToolDrawer != ToolDrawerTab.OUTLINE
+                                                viewModel.openToolDrawer(ToolDrawerTab.OUTLINE)
+                                                if (opening && shadowOnlyOutline && selectedLayer != null) {
+                                                    viewModel.openOutlineEffectDetail(
+                                                        selectedLayer.id,
+                                                        com.example.model.LayerAccentMode.SHADOW
+                                                    ) { base, target ->
+                                                        com.example.effects.engine.EffectRegistry.defaultAccentFor(base, target)
+                                                    }
+                                                }
+                                            }
+                                        )
+                                    )
+                                    if (enableDrawTool) {
+                                        add(
+                                            DockToolSpec(
+                                                id = "dock_draw",
+                                                icon = Icons.Rounded.Brush,
+                                                label = "Draw",
+                                                selected = activeToolDrawer == ToolDrawerTab.DRAW,
+                                                tag = "bottom_tool_draw",
+                                                onClick = { viewModel.enterDrawMode() }
+                                            )
+                                        )
+                                    }
+                                }
                                 selectedLayer is GroupLayer -> emptyList()
-                                else -> listOf(
-                                    DockToolSpec(
-                                        id = "dock_text_plus",
-                                        icon = Icons.Rounded.Title,
-                                        label = "Text+",
-                                        selected = isInlineTextEditing,
-                                        tag = "bottom_tool_text_plus",
-                                        onClick = { viewModel.startNewTextDraft() }
-                                    )
-                                )
+                                else -> buildList {
+                                    if (enableTextTool) {
+                                        add(
+                                            DockToolSpec(
+                                                id = "dock_text_plus",
+                                                icon = Icons.Rounded.Title,
+                                                label = "Text+",
+                                                selected = isInlineTextEditing,
+                                                tag = "bottom_tool_text_plus",
+                                                onClick = { viewModel.startNewTextDraft() }
+                                            )
+                                        )
+                                    }
+                                    if (enableDrawTool) {
+                                        add(
+                                            DockToolSpec(
+                                                id = "dock_draw",
+                                                icon = Icons.Rounded.Brush,
+                                                label = "Draw",
+                                                selected = activeToolDrawer == ToolDrawerTab.DRAW,
+                                                tag = "bottom_tool_draw",
+                                                onClick = { viewModel.enterDrawMode() }
+                                            )
+                                        )
+                                    }
+                                }
                             }.filter { it.id !in settings.hiddenTabIds }
 
                             if (dockTools.isNotEmpty()) {

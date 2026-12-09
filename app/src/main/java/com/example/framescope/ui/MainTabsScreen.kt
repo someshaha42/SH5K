@@ -53,7 +53,8 @@ fun MainTabsScreen(
     onOpenSettings: () -> Unit,
     onOpenRecordedVideos: () -> Unit,
     onOpenCropTool: () -> Unit,
-    onOpenTextStudio: () -> Unit
+    onOpenTextStudio: () -> Unit,
+    onOpenDrawStudio: () -> Unit
 ) {
     val pagerState = rememberPagerState(pageCount = { 2 })
     val coroutineScope = rememberCoroutineScope()
@@ -85,7 +86,8 @@ fun MainTabsScreen(
                     )
                     1 -> ToolsScreen(
                         onOpenCropTool = onOpenCropTool,
-                        onOpenTextStudio = onOpenTextStudio
+                        onOpenTextStudio = onOpenTextStudio,
+                        onOpenDrawStudio = onOpenDrawStudio
                     )
                 }
             }

@@ -48,6 +48,8 @@
     <string name="tool_crop_desc">Crop images and videos with aspect ratios, zoom and bitrate controls</string>
     <string name="tool_text_studio_title">Text Studio</string>
     <string name="tool_text_studio_desc">Create styled text, custom fonts, color emojis, textures, crop &amp; eraser</string>
+    <string name="tool_draw_studio_title">Draw Studio</string>
+    <string name="tool_draw_studio_desc">Freehand brush &amp; eraser canvas with layers, textures, crop &amp; shadow outline</string>
     <string name="crop_tool_title">Crop Tool</string>
     <string name="export_notification_channel_name">Media Export</string>
     <string name="export_notification_title">Exporting Media</string>

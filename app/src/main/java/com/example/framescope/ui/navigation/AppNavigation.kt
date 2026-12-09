@@ -16,6 +16,7 @@ import com.example.framescope.ui.MainTabsScreen
 import com.example.framescope.ui.RecordedVideosScreen
 import com.example.framescope.ui.VideoPlayerScreen
 import com.example.framescope.ui.crop.CropToolScreen
+import com.example.framescope.ui.drawstudio.DrawStudioScreen
 import com.example.framescope.ui.textstudio.TextStudioScreen
 import com.example.framescope.ui.welcome.WelcomeScreen
 import kotlinx.serialization.Serializable
@@ -40,6 +41,9 @@ data object CropToolRoute
 
 @Serializable
 data object TextStudioRoute
+
+@Serializable
+data object DrawStudioRoute
 
 @Composable
 fun FrameScopeNavHost(application: FrameScopeApplication) {
@@ -83,7 +87,8 @@ fun FrameScopeNavHost(application: FrameScopeApplication) {
                 onOpenSettings = { navController.navigate(EncodingSettingsRoute) },
                 onOpenRecordedVideos = { navController.navigate(RecordedVideosRoute) },
                 onOpenCropTool = { navController.navigate(CropToolRoute) },
-                onOpenTextStudio = { navController.navigate(TextStudioRoute) }
+                onOpenTextStudio = { navController.navigate(TextStudioRoute) },
+                onOpenDrawStudio = { navController.navigate(DrawStudioRoute) }
             )
         }
 
@@ -123,6 +128,12 @@ fun FrameScopeNavHost(application: FrameScopeApplication) {
 
         composable<TextStudioRoute> {
             TextStudioScreen(
+                onBack = { navController.popBackStack() }
+            )
+        }
+
+        composable<DrawStudioRoute> {
+            DrawStudioScreen(
                 onBack = { navController.popBackStack() }
             )
         }
