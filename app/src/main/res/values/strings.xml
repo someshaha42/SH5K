@@ -50,9 +50,26 @@
     <string name="tool_text_studio_desc">Create styled text, custom fonts, color emojis, textures, crop &amp; eraser</string>
     <string name="tool_draw_studio_title">Draw Studio</string>
     <string name="tool_draw_studio_desc">Freehand brush &amp; eraser canvas with layers, textures, crop &amp; shadow outline</string>
+    <string name="tool_audio_studio_title">Audio Studio</string>
+    <string name="tool_audio_studio_desc">Record voice, import audio or video sound, apply studio effects &amp; export WAV</string>
     <string name="crop_tool_title">Crop Tool</string>
     <string name="export_notification_channel_name">Media Export</string>
     <string name="export_notification_title">Exporting Media</string>
     <string name="export_notification_cancel">Cancel</string>
     <string name="export_notification_complete_title">Export Complete</string>
+    <string name="audio_studio_title">Audio Studio</string>
+    <string name="audio_tab_recorder">Home</string>
+    <string name="audio_tab_effects">Effects</string>
+    <string name="audio_notification_channel_name">Audio Studio Engine</string>
+    <string name="audio_notification_channel_desc">Keeps audio recording, effects playback, and WAV export running in the background</string>
+    <string name="audio_notification_recording">Recording Voice</string>
+    <string name="audio_notification_paused">Recording Paused</string>
+    <string name="audio_notification_playing">Playing Audio With Effects</string>
+    <string name="audio_notification_exporting">Exporting Processed Audio</string>
+    <string name="audio_mic_permission_title">Microphone Permission Required</string>
+    <string name="audio_mic_permission_body">Audio Studio needs microphone access to record voice in the foreground and background.</string>
+    <string name="audio_mic_permission_grant">Grant Microphone Access</string>
+    <string name="audio_mic_permission_settings">Open App Settings</string>
+    <string name="audio_import_button">Import Audio</string>
+    <string name="audio_save_button">Save Audio</string>
 </resources>

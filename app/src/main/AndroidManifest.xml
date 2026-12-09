@@ -9,6 +9,8 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROJECTION" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MICROPHONE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
 
     <queries>
         <intent>
@@ -65,6 +67,11 @@
             android:name="com.example.framescope.crop.CropExportForegroundService"
             android:exported="false"
             android:foregroundServiceType="mediaProcessing" />
+
+        <service
+            android:name="com.example.voxforge.service.AudioStudioForegroundService"
+            android:exported="false"
+            android:foregroundServiceType="microphone|mediaPlayback|mediaProcessing" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

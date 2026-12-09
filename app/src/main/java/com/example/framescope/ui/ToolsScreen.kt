@@ -24,6 +24,7 @@ import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
 import androidx.compose.material.icons.rounded.Brush
 import androidx.compose.material.icons.rounded.Build
 import androidx.compose.material.icons.rounded.Crop
+import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.Title
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -68,7 +69,8 @@ private data class ToolEntry(
 fun ToolsScreen(
     onOpenCropTool: () -> Unit,
     onOpenTextStudio: () -> Unit,
-    onOpenDrawStudio: () -> Unit
+    onOpenDrawStudio: () -> Unit,
+    onOpenAudioStudio: () -> Unit
 ) {
     val context = LocalContext.current
     val cropSupport by produceState(
@@ -107,6 +109,15 @@ fun ToolsScreen(
             testTag = "tool_card_draw_studio",
             supportInfo = OptionSupportInfo(true, detailText = "Brush, Layers & Shadow"),
             onClick = onOpenDrawStudio
+        ),
+        ToolEntry(
+            id = "audio_studio",
+            title = stringResource(R.string.tool_audio_studio_title),
+            description = stringResource(R.string.tool_audio_studio_desc),
+            icon = Icons.Rounded.GraphicEq,
+            testTag = "tool_card_audio_studio",
+            supportInfo = OptionSupportInfo(true, detailText = "Record, Import & Effects"),
+            onClick = onOpenAudioStudio
         )
     )
 
